@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Estudio Juejati</title>
+<style>body{font-family:system-ui,sans-serif;background:#1e1b19;color:#e8e3de;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
+a{color:#f17220;font-weight:700}</style></head><body>
+<div><p>Abriendo el Estudio Juejati…</p><p style="font-size:14px">Si no abre solo, <a id="l" href="https://patch-direction-empirical-park.trycloudflare.com">tocá acá</a>.</p></div>
+<script>
+const fijo="https://patch-direction-empirical-park.trycloudflare.com";
+fetch("https://api.github.com/repos/juejatibrokers-boop/estudio/contents/link.txt?t="+Date.now(),{headers:{Accept:"application/vnd.github.raw"},cache:"no-store"})
+ .then(r=>r.ok?r.text():Promise.reject()).then(t=>t.trim()).then(u=>u.startsWith("https://")?u:fijo)
+ .catch(()=>fijo).then(u=>{document.getElementById("l").href=u;location.replace(u)});
+</script></body></html>
